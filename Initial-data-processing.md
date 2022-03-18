@@ -47,3 +47,24 @@ Unzip and move those files into dada2 in Rstudio
 # and remove the undetermined files before going forward
 (cutadaptenv) [diana.baetscher@akc0ss-vu-134 stomachsScats]$ rm trimmed/Undetermined*
 ```
+
+## Blast
+
+```
+# output from dada2
+stomachsScats_ASV_seqtab_nochim.csv
+
+# blastn search
+[diana.baetscher@akc0ss-vu-134 csv_outputs]$ nohup blastn -db nt -query stomachsScats_ASV_seqtab_nochim.csv -perc_identity 96 -qcov_hsp_perc 100 -num_threads 10 -out stomachsScats_ASV_blast.out -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore sscinames staxids"
+nohup: ignoring input and appending output to 'nohup.out'
+
+# taxonkit
+# activate the conda environ
+[diana.baetscher@akc0ss-vu-134 csv_outputs]$ conda activate cutadaptenv
+
+(cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ cat stomachsScats_ASV_blast.out | taxonkit lineage -c -i 14 > stomachsScats_96perc_taxlineage.txt
+
+# reformat taxonkit lineage
+(cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ taxonkit reformat stomachsScats_96perc_taxlineage.txt -i 16 > stomachsScats_96perc_shorttaxlineage.txt
+
+``
